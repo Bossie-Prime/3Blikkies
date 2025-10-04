@@ -1,0 +1,107 @@
+[gd_scene load_steps=9 format=3 uid="uid://bf3yjvba05txp"]
+
+[ext_resource type="Texture2D" uid="uid://jqjmv1ulupje" path="res://assets/brackeys_platformer_assets/Options_menu_BG.png" id="1_il7hc"]
+[ext_resource type="Script" path="res://scenes/options_menu.gd" id="1_osve1"]
+[ext_resource type="FontFile" uid="uid://d2hsflu4cuslx" path="res://assets/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="3_ktmiq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y7u42"]
+texture = ExtResource("1_il7hc")
+modulate_color = Color(0.560955, 0.560955, 0.560955, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fs570"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.203922)
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vsq2q"]
+bg_color = Color(0.473976, 0.473976, 0.473976, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.203922)
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wi2kd"]
+bg_color = Color(0.2484, 0.2484, 0.2484, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.203922)
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_axw05"]
+
+[node name="start_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_osve1")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_y7u42")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -173.0
+offset_top = -102.0
+offset_right = 173.0
+offset_bottom = 102.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Sounds" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_ktmiq")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_fs570")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vsq2q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wi2kd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_axw05")
+text = "SOUNDS"
+
+[node name="Back" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_ktmiq")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_fs570")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vsq2q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wi2kd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_axw05")
+text = "BACK"
+
+[connection signal="pressed" from="VBoxContainer/Sounds" to="." method="_on_sounds_pressed"]
+[connection signal="pressed" from="VBoxContainer/Back" to="." method="_on_back_pressed"]
